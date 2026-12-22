@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
-  Code2, Sparkles, ExternalLink, MapPin, Instagram
+  Code2, Sparkles, ExternalLink, MapPin
 } from 'lucide-react';
 
 const projects = [
@@ -47,6 +47,7 @@ const projects = [
     stack: ['AI', 'Healthcare', 'Innovation'],
     folder: 'project-04',
     image: '/images/referx%20ai.jpg',
+    repo: 'https://github.com/saran-yi/Referrix',
     note: 'Replace with your ReferrixAI screenshot'
   }
 ];
@@ -154,7 +155,7 @@ function App() {
           </div>
           <div className="portrait-wrap">
             <div className="portrait-frame">
-              <img src="/images/profile.webp" alt="Fiker by the water" className="portrait"/>
+              <img src="/images/profile2.png" alt="Fiker portrait" className="portrait"/>
               <div className="portrait-shade"></div>
               <span className="portrait-label">A LITTLE ABOUT ME - 01/04</span>
             </div>
@@ -184,16 +185,11 @@ function App() {
               <div><span>FOCUS</span><strong>Software Engineering</strong></div>
               <div><span>CURRENTLY</span><strong>Learning & building</strong></div>
             </div>
-            <a href="#contact" className="text-link">GET IN TOUCH <ArrowUpRight size={16}/></a>
+            <div className="about-actions">
+              <a href="#contact" className="text-link">GET IN TOUCH <ArrowUpRight size={16}/></a>
+              <a href="/Fiker%20Yilkal%20CV.pdf" className="text-link download-cv" download="Fiker Yilkal CV.pdf">DOWNLOAD CV <ArrowDown size={18}/></a>
+            </div>
           </Reveal>
-        </div>
-        <div className="about-more">
-          <span className="eyebrow">HOW I LIKE TO BUILD</span>
-          <div className="about-more-grid">
-            <Reveal className="about-more-card"><img className="about-more-image" src="/images/teamwork.jpg" alt="People collaborating around a shared idea"/><span>01 / LISTEN</span><h3>Start with people.</h3><p>I look for the real need behind an idea before deciding what to build.</p></Reveal>
-            <Reveal delay={.08} className="about-more-card"><img className="about-more-image" src="/images/Coding%20Feels%20you%20better.jpg" alt="A learner exploring programming ideas"/><span>02 / EXPLORE</span><h3>Stay curious.</h3><p>Each project is a chance to learn a new tool, test a concept, and get better.</p></Reveal>
-            <Reveal delay={.16} className="about-more-card"><img className="about-more-image" src="/images/1084030572887390190.jpg" alt="Code, build, create: turning ideas into digital solutions"/><span>03 / MAKE</span><h3>Build with care.</h3><p>I bring design and code together to make useful experiences feel considered.</p></Reveal>
-          </div>
         </div>
       </section>
 
@@ -256,7 +252,7 @@ function App() {
         <div className="cert-heading"><div><span className="eyebrow">THE PAPER TRAIL</span><h3>Certificates & <em>recognition.</em></h3></div><span>TRAINING & TEAM ACHIEVEMENT</span></div>
         <div className="certificate-grid">
           <div className="certificate-slot">
-            <a className="certificate-preview" href="/images/from%20AI%20health%20hackaton%20we%20get%20first%20place.jpg" target="_blank" rel="noreferrer"><img src="/images/from%20AI%20health%20hackaton%20we%20get%20first%20place.jpg" alt="Venture Meda Health Tech Innovation Hackathon first place certificate awarded to Team DevHers" /></a>
+            <a className="certificate-preview" href="/images/Venture%20Meda%20Hackathon%20Certificate.png" target="_blank" rel="noreferrer"><img src="/images/Venture%20Meda%20Hackathon%20Certificate.png" alt="Venture Meda Hackathon Certificate" /></a>
             <div className="certificate-caption"><span>FIRST PLACE / HEALTH TECH HACKATHON</span><span>2026 / TEAM DEVHERS</span></div>
           </div>
           <div className="certificate-slot">
@@ -277,7 +273,7 @@ function App() {
             ['Social Media', '/images/socialmedia%20(2).png', 'Social media app screenshot'],
             ['Real-time Communication', '/images/realtime.png', 'Real-time communication app screenshot'],
             ['ReferrixAI', '/images/referx%20ai.jpg', 'ReferrixAI portal screenshot'],
-            ['Health Tech Hackathon', '/images/from%20AI%20health%20hackaton%20we%20get%20first%20place.jpg', 'First place hackathon certificate'],
+            ['Health Tech Hackathon', '/images/Venture%20Meda%20Hackathon%20Certificate.png', 'Venture Meda Hackathon Certificate'],
             ['OpenAI DevDay', '/images/049-Fiker-Yilkal.png', 'OpenAI DevDay participation certificate'],
             ['E-commerce Certificate', '/images/Fiker-Yilkal-ecommerce-en-certificate.pdf#toolbar=0&navpanes=0', 'E-commerce certificate preview', 'pdf']
           ].map(([title, src, alt, format], i) => <article className="archive-card" key={title}>{format === 'pdf' ? <iframe src={src} title={alt} tabIndex="-1"/> : <img src={src} alt={alt}/>}<span>0{i + 1} / {title}</span></article>)}
@@ -301,7 +297,6 @@ function App() {
             <a href="https://github.com/saran-yi" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a>
             <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a>
             <a href="mailto:yilkalfiker4@gmail.com" aria-label="Email"><Mail/></a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a>
           </div>
         </div>
       </section>
